@@ -3,6 +3,7 @@
     "@firebase/rules-unit-testing": "^5.0.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "firebase": "^12.19.0",
+    "playwright-core": "^1.66.1",
     "svelte": "^5.64.0",
     "vite": "^8.4.6"
   },
@@ -13,7 +14,8 @@
     "dev": "vite",
     "build": "vite build",
     "test:i18n": "node check.mjs",
-    "test:rules": "node emulator.mjs"
+    "test:rules": "node emulator.mjs",
+    "demo": "node emulator.mjs --demo"
   },
   "overrides": {
     "@grpc/grpc-js": "1.14.7"

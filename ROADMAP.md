@@ -1,5 +1,5 @@
 # Roadmap
 
-1. Resolve the development dependency advisories and verify the lockfile on a fresh runner.
-2. Add browser coverage for keyboard navigation and locale switching.
-3. Connect an optional emulator-only UI after reviewing cancellation and expiration rules.
+- Add keyboard-only and screen-reader tests for reservation status.
+- Cover reconnection after a local emulator restart.
+- Test multiple synthetic dates and different appointment lengths before expanding the schedule.

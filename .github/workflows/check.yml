@@ -21,5 +21,6 @@ jobs:
       - run: |
           mkdir -p ~/.cache/firebase/emulators
           curl -fL https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar -o ~/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar
+      - run: node node_modules/playwright-core/cli.js install chromium --only-shell --with-deps
       - run: npm run test:rules
       - run: npm audit --audit-level=high

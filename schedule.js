@@ -15,9 +15,8 @@ export function minutesToTime(totalMinutes) {
 }
 
 /** Snap minutes to the nearest 15-min boundary. */
-
 export const slots = Array.from({length:4}, (_,i)=>minutesToTime(timeToMinutes('09:00')+30*i))
 export const messages = {
-  en:{title:'Studio appointments',demo:'Local demo · Reload to clear reservations.',book:'Reserve',taken:'Reserved',reset:'Reset'},
-  uk:{title:'Запис у студію',demo:'Локальне демо · Перезавантажте для очищення.',book:'Записатися',taken:'Зайнято',reset:'Скинути'}
+  en:{title:'Studio appointments',demo:'Local demo · Open another browser window with a separate session to try a second booking.',free:'Reserve',taken:'Reserved',mine:'Cancel my reservation',loading:'Connecting…',error:'Local emulator unavailable. Check the server and reload.',conflict:'This slot changed. Check availability and try again.',pending:'Saving…'},
+  uk:{title:'Запис у студію',demo:'Локальне демо · Відкрийте інше вікно з окремим сеансом для другого запису.',free:'Записатися',taken:'Зайнято',mine:'Скасувати мій запис',loading:'Підключення…',error:'Перевірте локальний емулятор та оновіть сторінку.',conflict:'Стан змінився. Перевірте доступність та спробуйте ще раз.',pending:'Збереження…'}
 }

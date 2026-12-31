@@ -1,12 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function valid(slot) {
+      return request.auth != null && slot in ['0900','0930','1000','1030'];
+    }
     match /slots/{slot} {
-      allow create: if request.auth != null
-        && slot in ['0900','0930','1000','1030']
+      allow create: if valid(slot)
         && request.resource.data.keys().hasOnly(['owner'])
-        && request.resource.data.owner == request.auth.uid;
-      allow get: if request.auth != null && resource.data.owner == request.auth.uid;
+        && request.resource.data.owner == request.auth.uid
+        && getAfter(/databases/$(database)/documents/busy/$(slot)).data.taken == true;
+      allow get, list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow delete: if valid(slot) && resource.data.owner == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/busy/$(slot));
+    }
+    match /busy/{slot} {
+      allow read: if request.auth != null;
+      allow create: if valid(slot)
+        && request.resource.data.keys().hasOnly(['taken'])
+        && request.resource.data.taken == true
+        && getAfter(/databases/$(database)/documents/slots/$(slot)).data.owner == request.auth.uid;
+      allow delete: if valid(slot)
+        && get(/databases/$(database)/documents/slots/$(slot)).data.owner == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/slots/$(slot));
     }
   }
 }

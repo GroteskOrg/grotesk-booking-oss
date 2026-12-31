@@ -1,26 +1,36 @@
 # Grotesk Booking
 
-A small bilingual Svelte studio scheduler for learning slot selection and testing Firestore access rules locally. The interface keeps reservations in memory. The separate emulator suite exercises synthetic identities and database conflicts. No customer accounts, external SMS, calendar integration, real dates or deployment credentials are required.
+Try booking one studio appointment from two browsers. The first reservation wins. The second visitor sees the time become unavailable without learning who booked it. The demo uses Svelte, four half-hour slots, English and Ukrainian, and a local Firestore emulator.
 
-## Try the demo
+## Run locally
 
-Install Node 22.12+ and npm. In a clean checkout run:
+Use Node 22.12+, npm and Java 21. From a clean checkout in a POSIX shell:
 
     npm ci --ignore-scripts
-    npm run dev -- --host 127.0.0.1
+    mkdir -p ~/.cache/firebase/emulators
+    curl -fL https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar -o ~/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar
+    npm run demo
 
-Open the local URL, switch between Ukrainian and English, reserve 09:30 and verify that it becomes unavailable. Reset or reload to start again. Tabs do not share reservations. The time conversion helpers come from the original scheduling UI. The four-slot interface and restricted rules are specific to this example.
+The launcher verifies the emulator checksum. Keep the terminal open. Visit http://127.0.0.1:5173 in a normal window and a private window. Try 09:30 in both. The winner can cancel, then the other visitor can reserve it. Reloading preserves the current tab's identity. Closing the tab can lose access to its reservation. Stop the demo with Ctrl+C and restart to clear all slots.
+
+## What the demo protects
+
+Each booking writes a public occupancy flag and a separate owner record in one atomic batch. Firestore rules reject incomplete writes, ownership changes and cancellations by another identity. The browser subscribes to availability and its own bookings. The time conversion functions come from the original scheduling UI.
+
+Mock identities can be impersonated in the emulator. Use synthetic examples only. There is no real sign-in, date selection, messaging, calendar integration or deployment. Both services must run on loopback. No cloud credentials are needed.
 
 ## Verify
 
-Run `npm run build` for dist and `npm run test:i18n` for key parity, time conversion and schedule assertions. For `npm run test:rules`, install Java 21 and place the Firestore emulator at the path below. Use a free loopback port 8080.
+With the demo stopped and ports 5173 and 8080 free, run:
 
-    mkdir -p ~/.cache/firebase/emulators
-    curl -fL https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar -o ~/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar
+    npm run build
+    npm run test:i18n
+    node node_modules/playwright-core/cli.js install chromium --only-shell
     npm run test:rules
+    npm audit --audit-level=high
 
-The launcher checks the SHA-256 digest before starting Java. Expected permission denials appear in the test log. Two callers race for one document. Only the owner can read it. Updates and deletions are denied. The rules are limited to a single synthetic session and do not support production use.
+The rules test expects permission denials. It then opens two isolated Chromium sessions to check contention, reload, translation, cancellation and rebooking. On Linux runners add --with-deps to the browser installation command.
 
-## Status
+## License
 
-Development preview. Licensed under [MIT](LICENSE). Dependencies retain their own licenses. Review SECURITY.md before testing and CONTRIBUTING.md before submitting a change.
+[MIT](LICENSE). Dependencies retain their own licenses. See [Security](SECURITY.md) and [Contributing](CONTRIBUTING.md).
