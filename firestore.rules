@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /slots/{slot} {
+      allow create: if request.auth != null
+        && slot in ['0900','0930','1000','1030']
+        && request.resource.data.keys().hasOnly(['owner'])
+        && request.resource.data.owner == request.auth.uid;
+      allow get: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
+  }
+}
